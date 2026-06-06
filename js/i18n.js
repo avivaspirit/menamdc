@@ -1,0 +1,298 @@
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'menamdc_lang';
+
+  const translations = {
+    th: {
+      'nav.home': 'Home',
+      'nav.about': 'About us',
+      'nav.services': 'Our Services',
+      'nav.contact': 'Contact us',
+      'nav.knowledge': 'Knowledge Center',
+      'nav.kc.fulfillment': 'Fulfillment Warehouse คืออะไร',
+      'nav.kc.asrs': 'ระบบคลังสินค้าอัตโนมัติ (ASRS) คืออะไร',
+      'nav.kc.industries': 'อุตสาหกรรมที่รองรับ',
+      'nav.kc.fifo': 'FIFO FEFO และ LIFO คืออะไร',
+      'btn.quote': 'ขอใบเสนอราคา',
+      'btn.brochure': 'Brochure',
+      'btn.line': 'Line Official',
+      'btn.download_brochure': 'ดาวน์โหลด Brochure',
+      'footer.tagline': 'Distribution Center — โซลูชันโลจิสติกส์และคลังสินค้าอัตโนมัติระดับพรีเมียม',
+      'footer.company': 'บริษัท',
+      'footer.knowledge': 'Knowledge Center',
+      'footer.contact': 'ติดต่อเรา',
+      'footer.privacy': 'นโยบายความเป็นส่วนตัว',
+      'footer.rights': 'All rights reserved',
+      'modal.quote.title': 'ขอใบเสนอราคา',
+      'modal.quote.desc': 'แบบฟอร์มติดต่อสอบถามและขอใบเสนอราคา',
+      'modal.brochure.title': 'ดาวน์โหลด Brochure',
+      'modal.brochure.desc': 'กรุณากรอกอีเมลก่อนดาวน์โหลด',
+      'modal.brochure.btn': 'ดาวน์โหลด',
+      'form.name': 'ชื่อ - นามสกุล*',
+      'form.email': 'อีเมล*',
+      'form.phone': 'โทรศัพท์*',
+      'form.product': 'ประเภทสินค้า',
+      'form.quantity': 'จำนวนสินค้าที่ใช้บริการต่อเดือน',
+      'form.message': 'ติดต่อสอบถามเพิ่มเติม',
+      'form.callback.phone': 'ต้องการให้ติดต่อกลับทางโทรศัพท์',
+      'form.callback.email': 'ต้องการให้ติดต่อกลับทางอีเมล',
+      'form.source': 'รู้จัก แม่น้ำดีซี จากช่องทางไหน',
+      'form.source.friend': 'เพื่อนหรือคนรู้จักแนะนำ',
+      'form.source.exhibition': 'งานแสดงสินค้า / Exhibition',
+      'form.source.partner': 'เว็บไซต์พันธมิตร (Partner Website)',
+      'form.source.client': 'ลูกค้าหรือบริษัทคู่ค้า',
+      'form.source.returning': 'เคยใช้บริการมาก่อน',
+      'form.source.other': 'อื่น ๆ',
+      'form.submit': 'submit ⟶',
+      'form.thanks': 'ขอบคุณสำหรับข้อมูล ทีมงานจะติดต่อกลับโดยเร็วที่สุด',
+      'cookie.text': 'เราใช้คุกกี้เพื่อพัฒนาประสิทธิภาพ และประสบการณ์ที่ดีในการใช้เว็บไซต์ของคุณ คุณสามารถศึกษารายละเอียดได้ที่',
+      'cookie.accept': 'Allow',
+      'video.menam': 'Menam DC',
+      'video.sorter': 'Sorter Distribution',
+      'video.asrs': 'Menam DX ASRS Animation',
+      'video.fulfillment': 'MENAM DC คือ คำตอบเรื่องคลัง Fulfillment Center บริหารจัดการโดยระบบASRS',
+      'index.hero.badge': 'Smart Warehouse • Fulfillment',
+      'index.hero.title': 'โซลูชัน Fulfillment ครบวงจร',
+      'index.hero.desc': 'สำหรับ B2C, B2B และ e-Commerce จัดเก็บ แพ็ค ส่ง พร้อมเชื่อมต่อทุกช่องทางขายผ่าน API อัตโนมัติ บริหารสต๊อกจากคลังเดียว รองรับทั้งออนไลน์ และออฟไลน์ ลดต้นทุน เพิ่มประสิทธิภาพ เพื่อการเติบโตอย่างยั่งยืน คุณขายอย่างเต็มที่ เรื่องหลังบ้านให้เราจัดการ',
+      'index.why.title': 'Why us ?',
+      'index.why.asrs.title': 'Automated ASRS',
+      'index.why.asrs.desc': 'MENAM Distribution Center (MENAM DC) นำระบบอัตโนมัติ (Automated System) มาบริหารจัดการ คลังสินค้าเพิ่มความสะดวก รวดเร็ว และลดเวลาการรอคอยในทุกกระบวนการ ลดข้อผิดพลาด เพิ่มความแม่นยำ (Accuracy) ควบคุมคุณภาพสินค้า (Quality) และลดความเสียหาย (Damage) ซึ่งล้วนส่งผลโดยตรงต่อความเชื่อมั่นของลูกค้า ต้นทุนการดำเนินงาน และความสามารถในการแข่งขันของธุรกิจ',
+      'index.why.software.title': 'Software Connection',
+      'index.why.software.desc': '- เชื่อมต่อได้ง่าย ด้วย Multi API System รองรับการเชื่อมต่อกับระบบ ERP, e-Commerce และโลจิสติกส์ได้อย่างไร้รอยต่อ<br>- WMS on Web ใช้งานได้ทุกที่ ทุกเวลา จัดการสต็อกและคำสั่งซื้อได้สะดวกผ่านระบบออนไลน์<br>- ปรับฟังก์ชันได้ตามธุรกิจ ระบบสามารถปรับแต่งให้เหมาะกับกระบวนการทำงานของแต่ละอุตสาหกรรม<br>- บริหารคลังได้อย่างมีประสิทธิภาพ เพิ่มความแม่นยำ ลดต้นทุน และช่วยให้การดำเนินงานเป็นไปอย่างราบรื่น',
+      'index.why.storage.title': 'Customized Storage',
+      'index.why.storage.desc': 'การจัดเก็บที่ตอบโจทย์ทุกความต้องการ ในยุคที่การบริหารจัดการพื้นที่และความเป็นระเบียบเรียบร้อยมีความสำคัญมากขึ้น Customized Storage Solution หรือ โซลูชันการจัดเก็บแบบปรับแต่งได้ กลายเป็นตัวเลือกที่ช่วยให้ธุรกิจและบุคคลทั่วไปสามารถใช้พื้นที่ได้อย่างมีประสิทธิภาพในการทำงานได้อย่างดีเยี่ยม ตอบสนองต่อความต้องการเฉพาะด้าน',
+      'index.why.location.title': 'Prime Location',
+      'index.why.location.desc': 'MENAM DC คลังสินค้าอัตโนมัติระดับพรีเมียม ตั้งอยู่ในทำเลที่เป็นยุทธศาสตร์ รองรับทุกความต้องการของธุรกิจที่ต้องการความรวดเร็วและความแม่นยำในการจัดเก็บและจัดส่งสินค้า<br>- ทำเลทองเชื่อมต่อทุกโซนเศรษฐกิจ<br>- ใกล้ท่าเรือและสนามบินหลัก<br>- ศูนย์กลางอุตสาหกรรมและศูนย์กระจายสินค้า<br>- รองรับระบบโลจิสติกส์อัจฉริยะ',
+      'index.services.title': 'Our Services',
+      'index.services.sw.title': 'Smart Warehouse Management',
+      'index.services.sw.desc': 'ระบบการจัดเก็บสินค้าแบบอัตโนมัติ และบริหารจัดการสินค้า พร้อมแสดงผล Stock แบบ Realtime บริหารจัดการระบบจัดการสินค้าคงคลัง',
+      'index.services.sorter.title': 'Sorter Distribution',
+      'index.services.sorter.desc': 'ระบบคัดแยกอัตโนมัติ ยกระดับประสิทธิภาพคลังสินค้า สามารถคัดแยกและส่งสินค้าตามเงื่อนไขที่กำหนด ได้อย่างรวดเร็ว แม่นยำ และราบรื่น',
+      'index.services.logistic.title': 'Comprehensive Logistic service',
+      'index.services.logistic.desc': 'โลจิสติกส์ครบวงจร ครอบคลุมทุกกระบวนการซัพพลายเชน ตั้งแต่ การจัดเก็บ การบริหารคลังสินค้า ไปจนถึงการกระจายสินค้า เพื่อธุรกิจที่คล่องตัวและเติบโตได้อย่างมั่นใจ',
+      'index.customers.title': 'Our Customers',
+      'stat.asrs': 'ASRS',
+      'stat.asrs.unit': 'pallets',
+      'stat.sorter': 'Sorter',
+      'stat.sorter.unit': 'pcs/ hr',
+      'stat.orders': 'Total Order',
+      'stat.orders.unit': 'order per year',
+      'stat.pallets': 'Total Pallet',
+      'stat.pallets.unit': 'per year',
+      'index.experience.title': 'MENAM DC 20 Years+',
+      'index.experience.desc': '<b>MENAM DC – กว่า 20 ปีแห่งความเชี่ยวชาญในคลังสินค้าอัตโนมัติ</b> มั่นใจในคุณภาพและประสิทธิภาพของเรา ด้วยประสบการณ์กว่า 20 ปี++<br>MENAM DC ไม่ใช่แค่คลังสินค้าอัตโนมัติทั่วไป แต่เราเป็น <b>ผู้เชี่ยวชาญด้านโลจิสติกส์และการบริหารคลังสินค้าอัจฉริยะ</b> ที่สั่งสมประสบการณ์มายาวนานกว่า 20 ปี<br><b>จุดเด่นที่ทำให้ MENAM DC แตกต่าง</b><br>🚀 <b>ระบบคลังสินค้าอัตโนมัติเต็มรูปแบบ</b> — เราใช้เทคโนโลยี Warehouse Automation ที่ทันสมัย ไม่ว่าจะเป็น AS/RS, WMS และ AI-driven Logistics',
+      'index.contact.title': 'Contact us',
+      'index.contact.location': 'Location',
+      'index.contact.location.desc': 'MENAM Distribution Center (MENAM DC)',
+      'index.contact.address': 'Address',
+      'index.contact.address.val': '429 หมู่ 17 นิคมอุตสาหกรรมบางพลี ซอย 6/1 ต. บางเสาธง จ.สมุทรปราการ 10570',
+      'index.contact.phone': 'phone',
+      'index.contact.phone1': '089-810-2698 (คุณไอริณ ฝ่ายการตลาด)',
+      'index.contact.phone2': '065-992-3900 (คุณจุ๋ม ฝ่ายคลังสินค้า)',
+      'index.contact.phone3': '065-992-5900',
+      'index.contact.email': 'Email',
+      'about.title': 'About us',
+      'services.title': 'Our Services',
+      'contact.title': 'Contact us',
+      'kc.title': 'Knowledge Center',
+      'privacy.title': 'นโยบายความเป็นส่วนตัว',
+      'index.viewServices': 'ดูบริการทั้งหมด →',
+      'index.faq.title': 'FAQ',
+      'index.faq.q1': 'คิดค่าบริการ Fulfillment อย่างไร?',
+      'index.faq.a1': 'โดยทั่วไปประกอบด้วยค่าพื้นที่จัดเก็บ ค่ารับเข้า/หยิบ/แพ็ค ค่าอุปกรณ์/บรรจุภัณฑ์ และค่าขนส่ง ขึ้นกับปริมาณ SKU/ออเดอร์/บริการเสริม',
+      'index.faq.q2': 'เชื่อมต่อระบบร้านค้า/ขนส่งได้ไหม?',
+      'index.faq.a2': 'รองรับการเชื่อมต่อผ่าน API/ไฟล์อัปโหลด และพาร์ทเนอร์ขนส่งหลายราย รวมถึง Shopee, Lazada, TikTok Shop และ Shopify',
+      'index.faq.q3': 'รองรับช่วงพีคโหลด/แคมเปญใหญ่หรือไม่?',
+      'index.faq.a3': 'มีแผนกำลังการผลิตและบุคลากรเสริม วางสต็อกล่วงหน้าเพื่อรองรับปริมาณสูง เช่น 9.9, 11.11, 12.12',
+      'services.s1.title': 'Smart Warehouse Management',
+      'services.s1.desc': 'จัดเก็บสินค้าอัตโนมัติ ระบบอัตโนมัติเพื่อคลังสินค้าที่มีประสิทธิภาพ เพิ่มประสิทธิภาพและใช้พื้นที่ให้คุ้มค่าสูงสุดด้วย ASRS',
+      'services.s2.title': 'Sorter Distribution',
+      'services.s2.desc': 'กระจายสินค้าอัตโนมัติ ระบบคัดแยกอัตโนมัติ ยกระดับประสิทธิภาพคลังสินค้า',
+      'services.s3.title': 'Comprehensive Logistic service',
+      'services.s3.desc': 'บริการโลจิสติกส์ครบวงจร – โซลูชันขนส่งและจัดเก็บที่มีประสิทธิภาพ',
+      'services.s4.title': 'Picking Full Pallet',
+      'services.s4.desc': 'การเบิกสินค้าแบบพาเลท (Picking Full Pallet) – สะดวก รวดเร็ว สำหรับธุรกิจ B2B',
+      'services.s5.title': 'Picking Partial Case',
+      'services.s5.desc': 'การเบิกสินค้าแบบบางส่วน (Picking Partial Case) – ยืดหยุ่น แม่นยำ ตอบโจทย์ B2B & B2C',
+      'services.s6.title': 'Packing',
+      'services.s6.desc': 'การแพ็คสินค้าแบบมืออาชีพ – ปลอดภัย รวดเร็ว ได้มาตรฐาน',
+      'services.s7.title': 'Software Connection',
+      'services.s7.desc': 'การเชื่อมต่อ API ระบบ – เพิ่มประสิทธิภาพให้ธุรกิจอย่างมืออาชีพ',
+      'services.s8.title': 'View Stock Online & Realtime',
+      'services.s8.desc': 'ดูข้อมูลสินค้าคงคลังแบบ Online และ Realtime – แม่นยำ ทันใจ จัดการง่าย',
+      'services.s9.title': 'Perfect Safety and Environment',
+      'services.s9.desc': 'ความปลอดภัยสูงสุด และเป็นมิตรต่อสิ่งแวดล้อม – มาตรฐานที่ธุรกิจต้องมี'
+    },
+    en: {
+      'nav.home': 'Home',
+      'nav.about': 'About us',
+      'nav.services': 'Our Services',
+      'nav.contact': 'Contact us',
+      'nav.knowledge': 'Knowledge Center',
+      'nav.kc.fulfillment': 'What is Fulfillment Warehouse?',
+      'nav.kc.asrs': 'What is ASRS?',
+      'nav.kc.industries': 'Supported Industries',
+      'nav.kc.fifo': 'What are FIFO, FEFO & LIFO?',
+      'btn.quote': 'Request a Quote',
+      'btn.brochure': 'Brochure',
+      'btn.line': 'Line Official',
+      'btn.download_brochure': 'Download Brochure',
+      'footer.tagline': 'Distribution Center — Premium automated warehouse & logistics solutions',
+      'footer.company': 'Company',
+      'footer.knowledge': 'Knowledge Center',
+      'footer.contact': 'Contact Us',
+      'footer.privacy': 'Privacy Policy',
+      'footer.rights': 'All rights reserved',
+      'modal.quote.title': 'Request a Quote',
+      'modal.quote.desc': 'Contact form for inquiries and quotation requests',
+      'modal.brochure.title': 'Download Brochure',
+      'modal.brochure.desc': 'Please enter your email before downloading',
+      'modal.brochure.btn': 'Download',
+      'form.name': 'Full Name*',
+      'form.email': 'Email*',
+      'form.phone': 'Phone*',
+      'form.product': 'Product Type',
+      'form.quantity': 'Monthly service volume',
+      'form.message': 'Additional inquiry',
+      'form.callback.phone': 'Prefer phone callback',
+      'form.callback.email': 'Prefer email callback',
+      'form.source': 'How did you hear about MENAM DC?',
+      'form.source.friend': 'Friend or acquaintance referral',
+      'form.source.exhibition': 'Trade show / Exhibition',
+      'form.source.partner': 'Partner website',
+      'form.source.client': 'Client or business partner',
+      'form.source.returning': 'Previous customer',
+      'form.source.other': 'Other',
+      'form.submit': 'Submit ⟶',
+      'form.thanks': 'Thank you! Our team will contact you shortly.',
+      'cookie.text': 'We use cookies to improve performance and your experience on our website. Learn more in our',
+      'cookie.accept': 'Allow',
+      'video.menam': 'Menam DC',
+      'video.sorter': 'Sorter Distribution',
+      'video.asrs': 'Menam DX ASRS Animation',
+      'video.fulfillment': 'MENAM DC — Fulfillment Center managed by ASRS',
+      'index.hero.badge': 'Smart Warehouse • Fulfillment',
+      'index.hero.title': 'End-to-End Fulfillment Solutions',
+      'index.hero.desc': 'For B2C, B2B and e-Commerce — store, pack and ship with automated API integration across all sales channels. Manage inventory from a single warehouse supporting both online and offline. Reduce costs, boost efficiency, and grow sustainably. You focus on selling — we handle the back office.',
+      'index.why.title': 'Why us?',
+      'index.why.asrs.title': 'Automated ASRS',
+      'index.why.asrs.desc': 'MENAM Distribution Center (MENAM DC) uses automated systems to manage warehouses with greater speed and convenience, reducing wait times across every process. We minimize errors, improve accuracy, maintain product quality, and reduce damage — directly impacting customer trust, operating costs, and your competitive edge.',
+      'index.why.software.title': 'Software Connection',
+      'index.why.software.desc': '- Easy integration via Multi API System connecting ERP, e-Commerce and logistics seamlessly<br>- WMS on Web — manage stock and orders online anytime, anywhere<br>- Customizable functions tailored to each industry\'s workflow<br>- Efficient warehouse management with higher accuracy and lower costs',
+      'index.why.storage.title': 'Customized Storage',
+      'index.why.storage.desc': 'Storage solutions for every need. In an era where space management and organization matter more than ever, customized storage helps businesses use space efficiently and meet specific operational requirements.',
+      'index.why.location.title': 'Prime Location',
+      'index.why.location.desc': 'MENAM DC is a premium automated warehouse in a strategic location, supporting businesses that demand speed and precision in storage and delivery.<br>- Golden location connecting all economic zones<br>- Near major ports and airports<br>- Industrial hub and distribution center<br>- Smart logistics infrastructure',
+      'index.services.title': 'Our Services',
+      'index.services.sw.title': 'Smart Warehouse Management',
+      'index.services.sw.desc': 'Automated storage and inventory management with real-time stock visibility and comprehensive warehouse control.',
+      'index.services.sorter.title': 'Sorter Distribution',
+      'index.services.sorter.desc': 'Automated sorting system that elevates warehouse efficiency — sort and dispatch products quickly, accurately and smoothly.',
+      'index.services.logistic.title': 'Comprehensive Logistic Service',
+      'index.services.logistic.desc': 'Full-spectrum logistics covering the entire supply chain from storage and warehouse management to product distribution for agile, confident growth.',
+      'index.customers.title': 'Our Customers',
+      'stat.asrs': 'ASRS',
+      'stat.asrs.unit': 'pallets',
+      'stat.sorter': 'Sorter',
+      'stat.sorter.unit': 'pcs/hr',
+      'stat.orders': 'Total Order',
+      'stat.orders.unit': 'orders per year',
+      'stat.pallets': 'Total Pallet',
+      'stat.pallets.unit': 'per year',
+      'index.experience.title': 'MENAM DC 20 Years+',
+      'index.experience.desc': '<b>MENAM DC — Over 20 years of automated warehouse expertise.</b> Trust our quality and performance backed by two decades of experience.<br>MENAM DC is not just another automated warehouse — we are <b>logistics and smart warehouse specialists</b> with international standards that exceed ordinary facilities.<br><b>What sets MENAM DC apart</b><br>🚀 <b>Full-scale automated warehouse</b> — Modern Warehouse Automation including AS/RS, WMS and AI-driven Logistics',
+      'index.contact.title': 'Contact us',
+      'index.contact.location': 'Location',
+      'index.contact.location.desc': 'MENAM Distribution Center (MENAM DC)',
+      'index.contact.address': 'Address',
+      'index.contact.address.val': '429 Moo 17, Bangplee Industrial Estate, Soi 6/1, Bangsaothong, Samut Prakan 10570',
+      'index.contact.phone': 'Phone',
+      'index.contact.phone1': '089-810-2698 (Ms. Airin — Marketing)',
+      'index.contact.phone2': '065-992-3900 (Ms. Jum — Warehouse)',
+      'index.contact.phone3': '065-992-5900',
+      'index.contact.email': 'Email',
+      'about.title': 'About us',
+      'services.title': 'Our Services',
+      'contact.title': 'Contact us',
+      'kc.title': 'Knowledge Center',
+      'privacy.title': 'Privacy Policy',
+      'index.viewServices': 'View All Services →',
+      'index.faq.title': 'FAQ',
+      'index.faq.q1': 'How is Fulfillment pricing calculated?',
+      'index.faq.a1': 'Typically includes storage fees, inbound/pick/pack charges, packaging materials, and shipping — depending on SKU volume, order count, and add-on services.',
+      'index.faq.q2': 'Can you integrate with my store and carriers?',
+      'index.faq.a2': 'Yes — we support API connections, file uploads, and multiple carrier partners including Shopee, Lazada, TikTok Shop, and Shopify.',
+      'index.faq.q3': 'Do you handle peak loads and major campaigns?',
+      'index.faq.a3': 'We plan extra capacity and staffing, with advance stock positioning to handle high volumes such as 9.9, 11.11, and 12.12 sales events.',
+      'services.s1.title': 'Smart Warehouse Management',
+      'services.s1.desc': 'Automated storage systems for maximum warehouse efficiency and optimal space utilization with ASRS technology.',
+      'services.s2.title': 'Sorter Distribution',
+      'services.s2.desc': 'Automated product distribution and sorting to elevate warehouse throughput and accuracy.',
+      'services.s3.title': 'Comprehensive Logistic Service',
+      'services.s3.desc': 'End-to-end logistics solutions — efficient transport and storage across your supply chain.',
+      'services.s4.title': 'Picking Full Pallet',
+      'services.s4.desc': 'Full-pallet picking — fast and convenient for B2B operations.',
+      'services.s5.title': 'Picking Partial Case',
+      'services.s5.desc': 'Partial-case picking — flexible and precise for both B2B and B2C fulfillment.',
+      'services.s6.title': 'Packing',
+      'services.s6.desc': 'Professional packing services — safe, fast, and standards-compliant.',
+      'services.s7.title': 'Software Connection',
+      'services.s7.desc': 'API system integration — boost business efficiency with seamless connectivity.',
+      'services.s8.title': 'View Stock Online & Realtime',
+      'services.s8.desc': 'Online real-time inventory visibility — accurate, instant, and easy to manage.',
+      'services.s9.title': 'Perfect Safety and Environment',
+      'services.s9.desc': 'Highest safety standards and environmentally friendly operations your business can rely on.'
+    }
+  };
+
+  function getLang() {
+    return localStorage.getItem(STORAGE_KEY) || 'th';
+  }
+
+  function setLang(lang) {
+    if (!translations[lang]) return;
+    localStorage.setItem(STORAGE_KEY, lang);
+    document.documentElement.lang = lang === 'th' ? 'th' : 'en';
+    apply();
+    if (window.MENAM_APP) window.MENAM_APP.refresh();
+  }
+
+  function apply() {
+    const lang = getLang();
+    const dict = translations[lang];
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.placeholder = dict[key];
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+  }
+
+  function init() {
+    document.documentElement.lang = getLang() === 'th' ? 'th' : 'en';
+    apply();
+  }
+
+  window.MENAM_I18N = {
+    translations: translations,
+    getLang: getLang,
+    setLang: setLang,
+    apply: apply,
+    init: init,
+    t: function (key) { return translations[getLang()][key] || key; }
+  };
+})();
